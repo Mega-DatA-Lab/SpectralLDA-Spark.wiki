@@ -3,7 +3,13 @@ As the default build of Spark doesn't include native BLAS/LAPACK support, we'd s
 1.  first build Spark with the option `-Pnetlib-lgpl` <http://apache-spark-user-list.1001560.n3.nabble.com/Mllib-native-netlib-java-OpenBLAS-td19662.html>.
 
     ```bash
-    mvn -Pyarn -Phadoop-2.7 -Pnetlib-lgpl -DskipTests clean package
+    build/mvn -Pyarn -Phadoop-2.7 -Pnetlib-lgpl -DskipTests clean package
+    ```
+
+    or
+
+    ```bash
+    dev/make-distribution.sh -Pyarn -Phadoop-2.7 -Pnetlib-lgpl -DskipTests
     ```
 
 2. Make sure a native BLAS/LAPACK library is available on the system. On macOS, Accelerate is built-in; on Linux, we could use ATLAS, OpenBLAS.
